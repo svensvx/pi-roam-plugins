@@ -1,0 +1,51 @@
+{
+	"name": "pi-roam-plugins",
+	"version": "0.1.0",
+	"description": "Three plugins for Pi Roam: questions with options, a live to-do list, and web search with your own DeepSeek or Exa key.",
+	"keywords": [
+		"pi-roam",
+		"pi-roam-plugin",
+		"ask-user-question",
+		"todo",
+		"web-search",
+		"deepseek",
+		"exa"
+	],
+	"homepage": "https://github.com/svensvx/pi-roam-plugins#readme",
+	"bugs": "https://github.com/svensvx/pi-roam-plugins/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/svensvx/pi-roam-plugins.git"
+	},
+	"license": "MIT",
+	"author": "Sven Schnieders",
+	"type": "module",
+	"chord": {
+		"plugins": [
+			"ask",
+			"todo",
+			"web"
+		]
+	},
+	"exports": {
+		"./*/contract": "./*/contract.ts"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.10.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.5",
+		"@earendil-works/pi-roam": "1.12.0",
+		"@types/node": "22.19.19",
+		"typescript": "7.1.1-rc"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"*/test/*.test.ts\"",
+		"pictures": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register pictures/take.ts"
+	}
+}

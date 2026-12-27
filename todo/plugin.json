@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "svx.todo",
+	"version": "0.1.0",
+	"title": "To-do list",
+	"description": "Gives agents todo_write: a list of their steps, shown as one card in the chat that changes while the agent works.",
+	"icon": "task_alt",
+	"requires": ["pi.harness"]
+}

@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "svx.ask",
+	"version": "0.1.0",
+	"title": "Questions with options",
+	"description": "Gives agents ask_user_question: up to four questions with options in a card in the chat. The agent waits for the answers.",
+	"icon": "chat_bubble",
+	"requires": ["pi.harness"]
+}

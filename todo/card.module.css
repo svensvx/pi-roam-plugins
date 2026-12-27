@@ -1,0 +1,158 @@
+/* The card of a plan. Tokens only, so it follows the theme. A step takes 28 px, and its mark 16 px. */
+
+/* The three marks of a step lie on each other. Eight dashes: the first one stands in the middle of its side. */
+.open {
+	fill: none;
+	stroke: var(--semantic-color-text-secondary);
+	stroke-width: 1.2;
+	stroke-dasharray: 2.9 2.1265;
+	stroke-dashoffset: 1.45;
+}
+
+.done {
+	fill: var(--semantic-color-text-secondary);
+}
+
+.done path {
+	fill: none;
+	stroke: var(--semantic-color-background-canvas);
+	stroke-width: 1.25;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* A thin ring that gets darker to its end. */
+.ring::before {
+	position: absolute;
+	inset: 1.75px;
+	border-radius: 50%;
+	background: conic-gradient(
+		from 90deg,
+		color-mix(in srgb, var(--semantic-color-text-primary) 25%, transparent) 40%,
+		var(--semantic-color-text-primary)
+	);
+	mask: radial-gradient(closest-side, transparent calc(100% - 1.75px), #000 calc(100% - 1.25px));
+	content: "";
+}
+
+.mark {
+	position: relative;
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1lh;
+}
+
+.mark > * {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: calc((1lh - 1rem) / 2);
+	inline-size: 1rem;
+	block-size: 1rem;
+	opacity: 0;
+	transition: opacity var(--todo-change);
+}
+
+.step[data-todo-status="pending"] .open,
+.step[data-todo-status="in_progress"] .ring,
+.step[data-todo-status="completed"] .done {
+	opacity: 1;
+}
+
+.card {
+	--todo-row: 1.75rem;
+	--todo-change: 200ms ease-out;
+
+	box-sizing: border-box;
+	inline-size: 100%;
+	padding: calc(0.75rem - 1px);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-large);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+
+/* Pi Roam keeps the results of tools narrow. This card is as wide as the text. */
+[data-transcript-results]:has(> .card) {
+	max-inline-size: none;
+}
+
+/* One line has the height of a row. More lines keep the line height of the text. */
+.title,
+.step {
+	margin: 0;
+	padding-block: max(0px, (var(--todo-row) - 1lh) / 2);
+}
+
+.title {
+	margin-block-end: 0.5rem;
+}
+
+.title,
+.words {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.content {
+	padding: 0;
+}
+
+.steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	position: relative;
+	display: flex;
+	gap: 0.5rem;
+	color: var(--semantic-color-text-secondary);
+	transition: color var(--todo-change);
+}
+
+.step[data-todo-status="in_progress"] {
+	color: var(--semantic-color-text-primary);
+}
+
+/* Ten steps show, and half of the next one: so it is clear that the list goes on. */
+.viewport {
+	max-block-size: calc(10.5 * var(--todo-row));
+}
+
+/* The status of a step in words, for a screen reader. */
+.status {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: pre;
+}
+
+.card[data-todo-loading] > * {
+	visibility: hidden;
+}
+
+/* The ring turns only while the agent works. After a stop, it stays as it is. */
+@media (prefers-reduced-motion: no-preference) {
+	.step[data-todo-status="in_progress"] .ring {
+		animation: turn 1s linear infinite paused;
+	}
+
+	.card[data-todo-working] .step[data-todo-status="in_progress"] .ring {
+		animation-play-state: running;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card {
+		--todo-change: 0s;
+	}
+}
+
+@keyframes turn {
+	to {
+		rotate: 1turn;
+	}
+}

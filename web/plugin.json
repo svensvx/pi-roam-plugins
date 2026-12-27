@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "svx.web",
+	"version": "0.1.0",
+	"title": "Web search and fetch",
+	"description": "Gives agents web_search and web_fetch (DeepSeek), and exa_search and exa_contents (Exa). Needs your own API key of DeepSeek, Exa or both.",
+	"icon": "public",
+	"requires": ["pi.harness"]
+}

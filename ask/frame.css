@@ -1,0 +1,22 @@
+/* Pi Roam's card around the questions in the chat, without its frame and its head (`frame.tsx`). `:not(#ask)` makes
+ * these rules stronger than those of a plugin that changes the look of all cards. */
+
+[data-ask-frame]:not(#ask) {
+	display: block;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+
+	/* A screen reader still reads the title, the status and the heading. */
+	& > :not([data-ask-root], [data-ask-copy]) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
