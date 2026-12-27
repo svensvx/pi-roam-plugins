@@ -19,6 +19,8 @@ https://github.com/svensvx/pi-roam-plugins
 This installs all three plugins, in about a minute. The questions and the list work at once. The web search needs
 [an API key](web/README.md#keys). You can turn off each plugin alone.
 
+If you see `installing its dependencies failed`, install Node.js with npm, restart Pi, and add the plugins again.
+
 The plugins are tested on macOS, with Pi Roam 1.10 and 1.12.
 
 ## The plugins
