@@ -42,6 +42,7 @@ The card does not take the focus. While the message box is empty, ↑, ↓ and R
 - Stop also closes the questions. Escape in the empty message box is Stop in Pi Roam.
 - Subagents do not get the tool: they report to the main agent, and that one asks.
 - You can turn the tool off in the Settings: **Questions** under **Agent tools**. A project or a session can have its own switch.
+- Before you turn off or remove the plugin, answer or stop the open questions: their agents wait for the answers.
 
 ## For an edit
 

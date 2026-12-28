@@ -24,7 +24,7 @@ The page tests open a real browser and run only when asked. Run them before each
 
 ```sh
 PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=<headless Chromium> bun run test
-CHROMIUM_BIN=<headless Chromium> bun run pictures      # after a change of a card. Then look at both pictures
+CHROMIUM_BIN=<headless Chromium> bun run pictures      # after a change of a card. Then look at all pictures
 ```
 
 The headless shell of Playwright (`~/Library/Caches/ms-playwright/`) works. `LOOK=<folder of a plugin>` takes the
@@ -38,7 +38,7 @@ People's Pis follow `main`: a push to `main` is a release.
 2. Give `package.json`, each changed `plugin.json` and `CHANGELOG.md` the new version.
 3. Commit, tag the commit `v<version>`, and push both.
 
-The prices in `README.md` and `web/README.md` have a month. Check them on the linked pages before a release.
+The prices in `web/README.md` have a month. Check them on the linked pages before a release.
 
 ## A new plugin
 
