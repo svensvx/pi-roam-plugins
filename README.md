@@ -67,7 +67,7 @@ to other services.
 ## More for Pi Roam
 
 - [pi-roam-modern-design](https://github.com/svensvx/pi-roam-modern-design): a quieter look. The cards fit to it.
-- [pi-roam-claude-sub](https://github.com/svensvx/pi-roam-claude-sub): Claude models on your Claude plan.
+- [pi-roam-flexoki](https://github.com/svensvx/pi-roam-flexoki): the warm colors of Flexoki Light.
 
 ## License
 
